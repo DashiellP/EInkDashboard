@@ -1,7 +1,9 @@
 import asyncio
 from core.app import App
 import argparse
-import hardware
+import hardware.generic_hardware
+import hardware.simulator
+import hardware.inky_impression
 
 def main():
     parser = argparse.ArgumentParser()

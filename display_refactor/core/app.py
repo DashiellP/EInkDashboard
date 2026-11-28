@@ -1,4 +1,3 @@
-import hardware.simulator as Simulator
 from core.applet_context import AppletContext
 from core.applet_manager import AppletManager
 from core.renderer import Renderer

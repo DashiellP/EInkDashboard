@@ -3,10 +3,10 @@ from blinker import signal
 from dataclasses import dataclass
 from enum import Enum
 
-import generic_hardware
+import hardware.generic_hardware
 import core.events as events
 
-class ButtonDriver(generic_hardware.ButtonDriver):
+class ButtonDriver(hardware.generic_hardware.ButtonDriver):
     _button_pins = {
         5: 0,
         6: 1,

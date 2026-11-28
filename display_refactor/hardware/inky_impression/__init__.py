@@ -1,6 +1,6 @@
 from .display_driver import DisplayDriver
-from .led_driver import LedDriver
 from .button_driver import ButtonDriver
+from .led_driver import LedDriver
 from .hardware import Hardware
 
-__all__ = ["Hardware", "DisplayDriver", "LedDriver", "ButtonDriver"]
+__all__ = ["DisplayDriver", "ButtonDriver", "LedDriver", "Hardware"]

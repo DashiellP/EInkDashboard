@@ -1,4 +1,4 @@
-from applets.base import Applet, View
+from core.applet import Applet, View
 from datetime import datetime
 from time import time
 from core.config import config
@@ -29,7 +29,6 @@ class WeatherApplet(Applet):
     
     def on_start(self) -> None:
         self.current_view = self.build_view()
-        self.context.request_redraw()
 
     def on_button(self, button_event): 
         self.current_view = self.build_view()
@@ -39,7 +38,7 @@ class WeatherApplet(Applet):
         template = self.load_template_file("applets/weather/templates/full.html")
 
         # todo: separate data collection and rendering
-        weather_data = self.get_weather_data(config.OPEN_WEATHER_MAP_API_KEY)
+        weather_data = self.get_weather_data(self.context.config.OPEN_WEATHER_MAP_API_KEY)
         text_colors = self.get_current_text_colors()
         now = datetime.now()
         hour = (now.hour - 1) % 12 + 1

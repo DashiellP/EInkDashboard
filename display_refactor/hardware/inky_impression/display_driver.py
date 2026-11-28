@@ -1,7 +1,8 @@
 import inky.auto
 from PIL import Image, ImageDraw, ImageFont
+import generic_hardware
 
-class DisplayDriver():
+class DisplayDriver(generic_hardware.DisplayDriver):
     _display = None
 
 

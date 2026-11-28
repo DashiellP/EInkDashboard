@@ -1,8 +1,9 @@
 from gpiozero import PWMLED
 import threading
 from time import sleep
+import generic_hardware
 
-class LedDriver:
+class LedDriver(generic_hardware.LedDriver):
     _LED_PIN = 13
     _led = None
     _led_thread = None

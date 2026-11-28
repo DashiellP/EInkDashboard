@@ -183,3 +183,4 @@ cython_debug/
 
 node_modules/
 uploads/
+display_refactor/current_view.png

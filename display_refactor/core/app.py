@@ -1,31 +1,44 @@
-import drivers as Drivers
-from core.navigation import Navigation
-from applets.context import AppletContext
+import hardware.simulator as Simulator
+from core.applet_context import AppletContext
+from core.applet_manager import AppletManager
 from core.renderer import Renderer
+from core.config import config
+import core.events as Events
+import threading
 
 class App():
-    _led_driver: Drivers.LedDriver
-    _display_driver: Drivers.DisplayDriver
-    _button_driver: Drivers.ButtonDriver
-
     _renderer: Renderer
+    _applet_manager: AppletManager
     
-    def __init__(self):
-        self._led_driver = Drivers.LedDriver()
-        self._display_driver = Drivers.DisplayDriver()
-        self._button_driver = Drivers.ButtonDriver()
-        self._navigation = Navigation(AppletContext(request_redraw=self.request_redraw))
-        
-        self._renderer = Renderer(self._display_driver)
-        self._button_driver.subscribe_to_input(self._handle_button_press)
+    def __init__(self, hardware):
+        self._thread = None
+        self._hardware = hardware
+        self._applet_context = AppletContext(
+            config=config,
+            request_redraw=self.request_redraw
+        )
+        self._applet_manager = AppletManager(self._applet_context)
+        self._applet_manager.init_applets(["applets", "custom_applets"])
+        self._renderer = Renderer(self._hardware._display_driver)
+        self._hardware._button_driver.subscribe_to_input(self._handle_button_press)
+        self._applet_manager.go_home()
 
-    def _handle_button_press(self, button_event: Drivers.button_driver.ButtonEvent):
-        self._navigation.handle_button_event(button_event)
+    def _handle_button_press(self, button_event: Events.ButtonEvent):
+        print(button_event)
+        self._applet_manager.handle_button_event(button_event)
+
+    def start(self):
+        self._thread = threading.Thread(
+            target=self.run,
+            name="AppThread",
+        )
+        self._thread.start()
+        self._hardware._display.run()
 
     def run(self):
         while True:
             pass
 
     def request_redraw(self):
-        view = self._navigation.get_current_view()
+        view = self._applet_manager.get_current_view()
         self._renderer.render_view(view)

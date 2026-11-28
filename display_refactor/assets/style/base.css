@@ -1,0 +1,21 @@
+@font-face {
+    font-family: "PennyLaneCorrodedBold";
+    src: url("file://{{root}}/assets/fonts/PennyLaneCorrodedBold.ttf") format("truetype");
+}
+
+@font-face {
+    font-family: "PWHappyChristmas";
+    src: url("file://{{root}}/assets/fonts/PWHappyChristmas.ttf") format("truetype");
+}
+
+@page {
+    size: {{width}}px {{height}}px;
+    margin: 0;
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+    width: {{width}}px;
+    height: {{height}}px;
+}

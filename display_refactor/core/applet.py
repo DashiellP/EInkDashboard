@@ -1,8 +1,8 @@
 from dataclasses import dataclass
 from abc import abstractmethod, ABC
 from typing import Any
-from applets.context import AppletContext
-from drivers.button_driver import ButtonEvent
+from core.applet_context import AppletContext
+from core.events import ButtonEvent
 
 @dataclass
 class View:
@@ -16,9 +16,9 @@ class Applet(ABC):
 
     current_view: View = None
 
-    def __init__(self, config: dict, context: AppletContext):
-        self.config = config
+    def __init__(self, context: AppletContext):
         self.context = context
+        self.current_view = self.build_view()
 
     def on_start(self) -> None:
         pass

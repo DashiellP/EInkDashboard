@@ -4,14 +4,24 @@
             <span class="header-date">Friday, 11/27/2026</span>
             <span class="header-time">3:45 PM</span>
         </header>
-        <!-- <div class="applet tall-applet" style="top: 5vh; left: 5vh;">{{applet_0}}</div>
-        <div class="applet small-applet" style="top: 37.5vh; right: 5vh;">{{applet_1}}</div>
-        <div class="applet small-applet" style="top: 37.5vh; left: 61.5vh;">{{applet_2}}</div>
-        <div class="applet wide-applet" style="bottom: 5vh; right: 5vh;">{{applet_3}}</div> -->
+        <section class="layout">
+            <div class="left-column">
+                <div class="card" id="slot0">{{applet_0 | d("X")}}</div>
+            </div>
+            <div class="right-column">
+                <div class="top-row">
+                    <div class="card" id="slot1">{{applet_1 | d("X")}}</div>
+                    <div class="card" id="slot2">{{applet_2 | d("X")}}</div>
+                </div>
+                <div class="bottom-row">
+                    <div class="card" id="slot3">{{applet_3 | d("X")}}</div>
+                </div>
+            </div>
+        </section>
     </body>
     <style>
         body {
-            background-color: rgb(253, 250, 197);
+            background-color: #faffb7;
             width: 100%;
             height: 100%;
             margin: 0;
@@ -20,47 +30,80 @@
         header { 
             display: flex; 
             justify-content: space-between; 
-            align-items: flex-end; 
+            align-items: baseline; 
             border-bottom: 2px solid black; 
             padding-bottom: 10px; 
             font-family: PennyLaneCorrodedBold;
             color: black;
             font-weight: bold;
             padding: 0px;
+            height: 15vh;
         }
 
         .header-date {
-            font-size: 2em;
+            font-size: 6vh;
             margin: 2vh 2vh 0 2vh;
             padding: 0;
         }
 
         .header-time {
-            font-size: 4em;
+            font-size: 12vh;
             margin: 2vh 2vh 0 2vh;
             padding: 0;
         }
-
-        .applet {
-            background-color: white;
-            border: 1px solid rgb(0, 0, 0);
-            border-radius: 10px;
-            position: absolute;
+ 
+       .layout { 
+            display: flex; 
+            height: 82%; 
+            gap: 2vh; 
+            padding: 1em;
         }
 
-        .tall-applet {
-            height: 90%;
-            width: 30%;
+        .left-column { 
+            display: flex; 
+            flex-direction: column; 
+            flex: 1 1 0; 
+            min-width: 0; 
+            min-height: 0; 
+            gap: 2vh; 
+            height: 78vh;
         }
 
-        .wide-applet {
-            height: 25%;
-            width: 60%;
+        .right-column { 
+            display: flex; 
+            flex-direction: column; 
+            flex: 1 1 0; 
+            min-width: 0; 
+            min-height: 0; 
+            gap: 4vh; 
+            height: 76vh;
         }
 
-        .small-applet {
-            height: 25%;
-            width: 27.5%;
+        .top-row { 
+            display: flex; 
+            flex: 1 1 0;
+            min-height: 0; 
+            gap: 2vh; 
+            height: 38vh;
         }
+
+        .bottom-row { 
+            display: flex; 
+            flex: 1 1 0;
+            min-height: 0; 
+            height: 38vh;
+            gap: 2vh; 
+        }
+
+        .card { 
+            background: white; 
+            border: 1px solid black; 
+            min-width:0; 
+            height:100%; 
+            flex: 1 1 0;
+            overflow:hidden; 
+            position:relative;             
+        }
+
     </style>
 </html>

@@ -69,7 +69,7 @@ class Display:
     ]
 
 
-    def quantize_image(self, image, saturation=0.5):
+    def quantize_image(self, image, saturation=0):
         if not 0.0 <= saturation <= 1.0:
             raise ValueError("saturation must be between 0 and 1")
 

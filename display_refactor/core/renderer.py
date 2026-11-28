@@ -13,12 +13,12 @@ class Renderer():
     _display_driver: DisplayDriver | None
     _screen_dimensions: tuple[int,int]
     _base_style: str = ""
-    ROOT: Path
+    root_dir: Path
 
     def __init__(self, display_driver: DisplayDriver):
         self._display_driver = display_driver
         self._screen_dimensions = self._display_driver.get_display_info()["dimensions"]
-        self.ROOT = Path(__file__).resolve().parent.parent
+        self.root_dir = Path(__file__).resolve().parent.parent
         self.load_base_style()
 
     def render_image(self, image: Image):
@@ -37,7 +37,7 @@ class Renderer():
         formatted = self.format_html_template(
             content,
             {
-                "root": self.ROOT,
+                "root": self.root_dir,
                 "width": self._screen_dimensions[0],
                 "height": self._screen_dimensions[1]
             }
@@ -57,7 +57,7 @@ class Renderer():
         width, height = self._screen_dimensions
         pdf_bytes = HTML(
             string=template,
-            base_url=self.ROOT.as_uri() + "/"
+            base_url=str(self.root_dir)
         ).write_pdf(
             stylesheets=[self._base_style],
             font_config=self.font_config

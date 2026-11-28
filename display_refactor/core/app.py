@@ -18,8 +18,8 @@ class App():
         )
         self._applet_manager = AppletManager(self._applet_context)
         self._applet_manager.init_applets(["applets", "custom_applets"])
-        self._renderer = Renderer(self._hardware._display_driver)
-        self._hardware._button_driver.subscribe_to_input(self._handle_button_press)
+        self._renderer = Renderer(self._hardware.display_driver)
+        self._hardware.button_driver.subscribe_to_input(self._handle_button_press)
         self._applet_manager.go_home()
 
     def _handle_button_press(self, button_event: Events.ButtonEvent):
@@ -32,7 +32,8 @@ class App():
             name="AppThread",
         )
         self._thread.start()
-        self._hardware._display.run()
+        if self._hardware.display is not None
+        self._hardware.display.run()
 
     def run(self):
         while True:

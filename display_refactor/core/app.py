@@ -32,7 +32,7 @@ class App():
             name="AppThread",
         )
         self._thread.start()
-        if self._hardware.display is not None
+        if self._hardware.display is not None:
         self._hardware.display.run()
 
     def run(self):

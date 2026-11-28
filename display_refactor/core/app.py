@@ -33,7 +33,7 @@ class App():
         )
         self._thread.start()
         if self._hardware.display is not None:
-        self._hardware.display.run()
+            self._hardware.display.run()
 
     def run(self):
         while True:

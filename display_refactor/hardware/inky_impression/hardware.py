@@ -5,4 +5,3 @@ class Hardware():
         self.led_driver = LedDriver()
         self.display_driver = DisplayDriver(self._display)
         self.button_driver = ButtonDriver(self._display.root)
-        self.display = None

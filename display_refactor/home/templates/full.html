@@ -11,9 +11,9 @@
             <div class="right-column">
                 <div class="top-row">
                     <div class="card" id="slot1">{{applet_previews[1] | d("<img class='placeholder-image' src='assets/images/lizard.jpeg'>")}}</div>
-                    <div class="card" id="slot2">{{applet_previews[2] | d("<img class='placeholder-image' src='assets/images/lizard.jpeg'>")}}</div>
                 </div>
                 <div class="bottom-row">
+                    <div class="card" id="slot2">{{applet_previews[2] | d("<img class='placeholder-image' src='assets/images/lizard.jpeg'>")}}</div>
                     <div class="card" id="slot3">{{applet_previews[3] | d("<img class='placeholder-image' src='assets/images/lizard.jpeg'>")}}</div>
                 </div>
             </div>
@@ -64,7 +64,7 @@
         .left-column { 
             display: flex; 
             flex-direction: column; 
-            flex: 1 1 0; 
+            flex: 0.67 1 0; 
             min-width: 0; 
             min-height: 0; 
             gap: 2vh; 
@@ -85,8 +85,8 @@
             display: flex; 
             flex: 1 1 0;
             min-height: 0; 
-            gap: 2vh; 
             height: 38vh;
+            gap: 2vh; 
         }
 
         .bottom-row { 
@@ -105,6 +105,7 @@
             flex: 1 1 0;
             overflow:hidden; 
             position:relative;
+            border-radius: 25px;
         }
 
         .placeholder-image {

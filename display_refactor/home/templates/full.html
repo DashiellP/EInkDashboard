@@ -6,15 +6,15 @@
         </header>
         <section class="layout">
             <div class="left-column">
-                <div class="card" id="slot0">{{applet_0 | d("<img class='placeholder-image' src='assets/images/lizard.jpeg'>")}}</div>
+                <div class="card" id="slot0">{{applet_previews[0] | d("<img class='placeholder-image' src='assets/images/lizard.jpeg'>")}}</div>
             </div>
             <div class="right-column">
                 <div class="top-row">
-                    <div class="card" id="slot1">{{applet_1 | d("<img class='placeholder-image' src='assets/images/lizard.jpeg'>")}}</div>
-                    <div class="card" id="slot2">{{applet_2 | d("<img class='placeholder-image' src='assets/images/lizard.jpeg'>")}}</div>
+                    <div class="card" id="slot1">{{applet_previews[1] | d("<img class='placeholder-image' src='assets/images/lizard.jpeg'>")}}</div>
+                    <div class="card" id="slot2">{{applet_previews[2] | d("<img class='placeholder-image' src='assets/images/lizard.jpeg'>")}}</div>
                 </div>
                 <div class="bottom-row">
-                    <div class="card" id="slot3">{{applet_3 | d("<img class='placeholder-image' src='assets/images/lizard.jpeg'>")}}</div>
+                    <div class="card" id="slot3">{{applet_previews[3] | d("<img class='placeholder-image' src='assets/images/lizard.jpeg'>")}}</div>
                 </div>
             </div>
         </section>
@@ -32,13 +32,14 @@
             display: flex; 
             justify-content: space-between; 
             align-items: baseline; 
-            border-bottom: 2px solid black; 
+            border-bottom: 2px solid {{ text_color | d('black') }}; 
             padding-bottom: 10px; 
             font-family: PennyLaneCorrodedBold;
-            color: black;
+            color: {{ text_color | d('black') }};
             font-weight: bold;
             padding: 0px;
             height: 15vh;
+            background-color: rgba(255, 255, 255, 0.4);
         }
 
         .header-date {
@@ -98,7 +99,7 @@
 
         .card { 
             background: white; 
-            border: 3px solid black; 
+            border: 3px solid {{ text_color | d('black') }}; 
             min-width:0; 
             height:100%; 
             flex: 1 1 0;

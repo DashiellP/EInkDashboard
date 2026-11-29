@@ -100,4 +100,4 @@ class AppletManager():
                     first_applets.append(applet)
             except Exception as e:
                 print(e)
-        self._home.set_applets(self.applets)
+        self._home.set_applets(first_applets)

@@ -3,7 +3,7 @@ from datetime import datetime
 from time import time
 from core.config import config
 import requests
-
+from core.view import View
 
 class WeatherApplet(Applet):
     id = "weather"
@@ -62,6 +62,13 @@ class WeatherApplet(Applet):
         return View(
             template,
             context
+        )
+
+    def build_preview(self):
+        template = self.load_template_file("applets/weather/templates/preview.html")
+        return View(
+            template,
+            {}
         )
     
     def get_weather_data(self, api_key):

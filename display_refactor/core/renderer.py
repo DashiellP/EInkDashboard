@@ -1,5 +1,4 @@
 from hardware.generic_hardware import DisplayDriver
-import base64
 
 import pymupdf
 from PIL import Image
@@ -25,8 +24,7 @@ class Renderer():
         self._display_driver.set_image(image)
 
     def render_view(self, view):
-        formatted_template = self.format_html_template(view.template, view.context)
-        image = self.render_html_template(formatted_template)
+        image = self.render_template(view.formatted)
         self.render_image(image)
 
     def load_base_style(self):
@@ -34,7 +32,7 @@ class Renderer():
         with open("assets/style/base.css", "r", encoding="utf-8") as file:
             content = file.read()
             file.close()
-        formatted = self.format_html_template(
+        formatted = self.format_template(
             content,
             {
                 "root": self.root_dir,
@@ -46,14 +44,13 @@ class Renderer():
             string=formatted,
             font_config=self.font_config
         )
-        print(formatted)
         return content
 
-    def format_html_template(self, template: str, content):
+    def format_template(self, template: str, content):
         template = Template(template)
         return template.render(**content)
 
-    def render_html_template(self, template) -> Image.Image:
+    def render_template(self, template) -> Image.Image:
         width, height = self._screen_dimensions
         pdf_bytes = HTML(
             string=template,

@@ -6,15 +6,23 @@
         </header>
         <section class="layout">
             <div class="left-column">
-                <div class="card" id="slot0">{{applet_previews[0]}}</div>
+                <div class="card-container">
+                    <div class="card" id="slot0">{{applet_previews[0]}}</div>
+                </div>
             </div>
             <div class="right-column">
                 <div class="top-row">
-                    <div class="card" id="slot1">{{applet_previews[1]}}</div>
+                    <div class="card-container">
+                        <div class="card" id="slot1">{{applet_previews[1]}}</div>
+                    </div>
                 </div>
                 <div class="bottom-row">
-                    <div class="card" id="slot2">{{applet_previews[2]}}</div>
-                    <div class="card" id="slot3">{{applet_previews[3]}}</div>
+                    <div class="card-container">
+                        <div class="card" id="slot2">{{applet_previews[2]}}</div>
+                    </div>
+                    <div class="card-container">
+                        <div class="card" id="slot3">{{applet_previews[3]}}</div>
+                    </div>
                 </div>
             </div>
         </section>
@@ -34,7 +42,7 @@
             align-items: baseline; 
             border-bottom: 2px solid {{ text_color | d('black') }}; 
             padding-bottom: 10px; 
-            font-family: PennyLaneCorrodedBold;
+            font-family: Alphazet;
             color: {{ text_color | d('black') }};
             font-weight: bold;
             padding: 0px;
@@ -97,15 +105,22 @@
             gap: 2vh; 
         }
 
-        .card { 
-            background: white; 
-            border: 3px solid {{ text_color | d('black') }}; 
+        .card-container { 
             min-width:0; 
             height:100%; 
             flex: 1 1 0;
             overflow:hidden; 
-            position:relative;
+            position: relative;
+        }
+
+        .card {
+            height:100%; 
+            width: 100%;
+            background: white; 
+            border: 3px solid {{ text_color | d('black') }}; 
             border-radius: 25px;
+            overflow:hidden; 
+            position: absolute;
         }
 
         .placeholder-image {

@@ -1,12 +1,36 @@
-<div class="weather--container">
-    test
+<div id="weather-preview">
+    <span class="temperature">72°F</span>
+    <span class="weather-icon-container">
+        <img src="https://openweathermap.org/img/wn/02d@4x.png">
+    </span>
 </div>
 <style>
-    .weather--container {
-        background-color: rgb(160, 220, 255);
-        color: rgb(255, 0, 0);
+    #weather-preview {
+        background-color: rgb(96, 175, 221);
+        color: rgb(251, 250, 250);
         font-size: 4em;
         height: 100%;
         width: 100%;
+        font-family: Alphazet;
+        padding: 2vh;
+    }
+
+    #weather-preview * {
+        display: inline-block;
+    }
+
+    #weather-preview .weather-icon-container {
+        object-fit: contain;
+        display: inline-block;
+        width: 50%;
+        height: 50%;
+        text-align: center;
+        position: absolute;
+        right: 10%;
+        top: -12%;
+    }
+
+    #weather-preview .weather-icon-container img {
+        object-fit: contain;
     }
 </style>

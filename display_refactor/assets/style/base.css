@@ -8,6 +8,11 @@
     src: url("file://{{root}}/assets/fonts/PWHappyChristmas.ttf") format("truetype");
 }
 
+@font-face {
+    font-family: "Alphazet";
+    src: url("file://{{root}}/assets/fonts/Alphazet-SemiBold.ttf") format("truetype");
+}
+
 @page {
     size: {{width}}px {{height}}px;
     margin: 0;

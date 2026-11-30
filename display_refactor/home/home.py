@@ -24,14 +24,17 @@ class Home(Applet):
         self.current_view = self.build_view()
         self.context.request_redraw()
 
+    def on_start(self):
+        self.context.request_redraw()
+
     def build_view(self):
         template = self.load_template_file("home/templates/full.html")
         now = datetime.now()
         hour = (now.hour - 1) % 12 + 1
         formatted_time = str(hour) + now.strftime(":%M %p")
         formatted_date = now.strftime("%A, %m/%-d/%Y")
-        applet_previews = self.build_applet_previews()
         text_colors = self.get_current_text_colors()
+        applet_previews = self.build_applet_previews()
         print(applet_previews)
         return View(
             template,

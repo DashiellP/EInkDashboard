@@ -20,6 +20,7 @@ class App():
         self._applet_manager.init_applets(["applets", "custom_applets"])
         self._renderer = Renderer(self._hardware.display_driver)
         self._hardware.button_driver.subscribe_to_input(self._handle_button_press)
+        print("READY")
         self._applet_manager.go_home()
 
     def _handle_button_press(self, button_event: Events.ButtonEvent):

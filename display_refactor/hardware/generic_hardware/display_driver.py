@@ -8,7 +8,7 @@ class DisplayDriver():
 
     @abc.abstractmethod
     def get_display_info(self):
-        pass
+        return {"dimensions": (1, 1)}
 
     def set_render_speed(self, speed):
         pass
